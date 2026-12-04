@@ -11,7 +11,7 @@ export interface Project {
   imageAlt: string;
   isLogoImage?: boolean;
   description: ReactNode;
-  href: string;
+  href?: string;
   gitHubURL?: string;
   ctaText?: string;
 }
@@ -67,27 +67,31 @@ export function ProjectCard({
         />
         <div className={styles.description}>{description}</div>
       </div>
-      <footer className={styles.footer}>
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener"
-          className={styles.ctaButton}
-        >
-          {ctaText}
-        </a>
-        {gitHubURL && (
-          <a
-            href={gitHubURL}
-            target="_blank"
-            rel="noopener"
-            className={styles.githubIconAnchor}
-            aria-label={`View ${title} GitHub repository`}
-          >
-            <GitHubIcon className={styles.githubIcon} />
-          </a>
-        )}
-      </footer>
+      {(href || gitHubURL) && (
+        <footer className={styles.footer}>
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener"
+              className={styles.ctaButton}
+            >
+              {ctaText}
+            </a>
+          )}
+          {gitHubURL && (
+            <a
+              href={gitHubURL}
+              target="_blank"
+              rel="noopener"
+              className={styles.githubIconAnchor}
+              aria-label={`View ${title} GitHub repository`}
+            >
+              <GitHubIcon className={styles.githubIcon} />
+            </a>
+          )}
+        </footer>
+      )}
     </article>
   );
 }

@@ -59,7 +59,6 @@ export const projects: Project[] = [
     techStack: ["Unreal Engine", "Meta Quest 2"],
     imageSrc: "/vr-office-exercises-farm.webp",
     imageAlt: "A screenshot of VR Office Exercises",
-    href: "https://www.youtube.com/watch?v=L4YNOIWra-A",
     description: (
       <p>
         Physical inactivity is a major cause of mortality worldwide. But
